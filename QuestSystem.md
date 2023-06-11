@@ -1,59 +1,59 @@
-# 퀘스트 시스템
+Quest System
 
-## **1. Quest 클래스**
+1. Quest Class
 
-이 클래스는 퀘스트의 기본 정보와 진행 상태를 나타내며, 다음과 같은 주요 변수와 메서드를 가집니다:
+This class represents the basic information and progress of a quest, with the following main variables and methods:
 
-- **`id`**: 각 퀘스트의 고유 ID입니다. 퀘스트가 생성될 때 자동으로 부여됩니다.
-- **`name`**: 퀘스트의 이름입니다.
-- **`description`**: 퀘스트의 설명입니다.
-- **`isNew`**: 퀘스트가 새로운 퀘스트인지 여부를 나타내는 부울 변수입니다.
-- **`isCompleted`**: 퀘스트가 완료되었는지 여부를 나타내는 부울 변수입니다.
-- **`targetProgress`**: 퀘스트를 완료하기 위해 필요한 진행량입니다.
-- **`rewards`**: 퀘스트를 완료하면 받을 수 있는 보상의 목록입니다.
-- **`prerequisiteQuests`**: 이 퀘스트를 시작하기 전에 완료해야 하는 퀘스트의 목록입니다.
-- **`questDialogue`**: 퀘스트 관련 대화의 내용입니다.
-- **`questState`**: 퀘스트의 현재 상태입니다.
-- **`requiredItem`**: 퀘스트를 완료하기 위해 필요한 아이템입니다.
-- **`OnQuestProgressChanged`**: 퀘스트의 진행 상황이 변경되었을 때 호출되는 이벤트입니다.
+- id: The unique ID of each quest. Automatically assigned when the quest is created.
+- name: The name of the quest.
+- description: The description of the quest.
+- isNew: A boolean variable indicating whether the quest is new.
+- isCompleted: A boolean variable indicating whether the quest is completed.
+- targetProgress: The progress required to complete the quest.
+- rewards: A list of rewards that can be received when the quest is completed.
+- prerequisiteQuests: A list of quests that must be completed before starting this quest.
+- questDialogue: The content of quest-related dialogue.
+- questState: The current state of the quest.
+- requiredItem: The item required to complete the quest.
+- OnQuestProgressChanged: An event called when the progress of the quest has changed.
 
-## **2. QuestGiver 클래스**
+2. QuestGiver Class
 
-이 클래스는 플레이어가 퀘스트를 받을 수 있는 NPC를 나타냅니다. 주요 변수와 메서드는 다음과 같습니다:
+This class represents an NPC from whom the player can receive quests. The main variables and methods are as follows:
 
-- **`quest`**: NPC가 줄 수 있는 퀘스트입니다.
-- **`Interact()`**: 플레이어와 NPC 간의 상호작용을 처리하는 메서드입니다. 퀘스트의 상태에 따라 다른 대화를 출력하고, 퀘스트가 완료 가능한 상태인 경우 퀘스트를 완료합니다.
+- quest: The quest that the NPC can give.
+- Interact(): A method that handles interactions between the player and the NPC. Outputs different dialogues depending on the state of the quest, and completes the quest if it is in a completable state.
 
-## **3. QuestItem 클래스**
+3. QuestItem Class
 
-이 클래스는 UI에서 퀘스트를 표시하는 데 사용됩니다. 주요 변수와 메서드는 다음과 같습니다:
+This class is used to display quests in the UI. The main variables and methods are as follows:
 
-- **`quest`**: 표시할 퀘스트입니다.
-- **`questUI`**: 퀘스트 UI입니다.
-- **`Initialize()`**: 퀘스트 아이템을 초기화하는 메서드입니다. 퀘스트 이름, 설명, 진행 상황을 표시하고, 퀘스트가 새로운 퀘스트인 경우 뱃지를 표시합니다.
-- **`OnPointerClick()`**: 플레이어가 퀘스트 아이템을 클릭했을 때 호출되는 메서드입니다. 퀘스트의 세부 정보를 표시하고, 퀘스트가 새로운 퀘스트인 경우 뱃지를 숨깁니다.
+- quest: The quest to display.
+- questUI: The quest UI.
+- Initialize(): A method that initializes the quest item. It displays the quest name, description, and progress, and displays a badge if the quest is new.
+- OnPointerClick(): A method called when the player clicks on the quest item. It displays the details of the quest and hides the badge if the quest is new.
 
-## **4. QuestManager 클래스**
+4. QuestManager Class
 
-이 클래스는 게임에서 모든 퀘스트를 관리합니다. 주요 변수와 메서드는 다음과 같습니다:
+This class manages all quests in the game. The main variables and methods are as follows:
 
-- **`quests`**: 게임에 존재하는 모든 퀘스트의 목록입니다.
-- **`instance`**: QuestManager의 인스턴스입니다. Singleton 패턴을 사용하여 하나의 QuestManager 인스턴스만 존재하도록 합니다.
-- **`UpdateQuestsOnItemAdded()`**, **`UpdateQuestsOnItemRemoved()`**: 인벤토리에 아이템이 추가되거나 제거될 때 호출되는 메서드입니다. 필요한 아이템이 추가되면 퀘스트의 진행 상황을 업데이트하고, 필요한 아이템이 제거되면 퀘스트의 상태를 변경합니다.
-- **`UpdateQuestProgress()`**: 퀘스트의 진행 상황을 업데이트하는 메서드입니다.
-- **`CompleteQuest()`**: 퀘스트를 완료하는 메서드입니다. 퀘스트의 진행 상황이 목표에 도달한 경우 퀘스트를 완료하고, 보상을 부여합니다.
-- **`IsQuestCompleted()`**: 퀘스트가 완료되었는지 확인하는 메서드입니다.
-- **`GrantReward()`**: 퀘스트의 보상을 부여하는 메서드입니다.
-- **`CheckAndUpdateQuest()`**: 퀘스트의 상태를 확인하고 업데이트하는 메서드입니다.
-- **`AddQuest()`**: 새 퀘스트를 추가하는 메서드입니다.
+- quests: A list of all quests in the game.
+- instance: The instance of the QuestManager. It uses the Singleton pattern to ensure that there is only one QuestManager instance.
+- UpdateQuestsOnItemAdded(), UpdateQuestsOnItemRemoved(): Methods called when an item is added to or removed from the inventory. If a necessary item is added, it updates the progress of the quest, and if a necessary item is removed, it changes the state of the quest.
+- UpdateQuestProgress(): A method that updates the progress of the quest.
+- CompleteQuest(): A method that completes the quest. If the progress of the quest reaches the target, it completes the quest and grants the rewards.
+- IsQuestCompleted(): A method that checks whether the quest is completed.
+- GrantReward(): A method that grants the rewards of the quest.
+- CheckAndUpdateQuest(): A method that checks and updates the state of the quest.
+- AddQuest(): A method that adds a new quest.
 
-## **5. QuestUI 클래스**
+5. QuestUI Class
 
-이 클래스는 퀘스트의 UI를 관리합니다. 주요 변수와 메서드는 다음과 같습니다:
+This class manages the UI of the quest. The main variables and methods are as follows:
 
-- **`questManager`**: 퀘스트 매니저입니다.
-- **`OnEnable()`**, **`OnDisable()`**: 이 메서드들은 QuestUI 객체가 활성화되거나 비활성화될 때 호출되며, 각 퀘스트의 진행 상황 변경 이벤트를 구독하거나 구독 취소합니다.
-- **`UpdateQuestList()`**: 퀘스트 목록을 업데이트하는 메서드입니다.
-- **`PopulateQuestList()`**: 퀘스트 목록을 채우는 메서드입니다. 활성 퀘스트 목록과 완료된 퀘스트 목록을 각각 채웁니다.
-- **`DisplayQuestDetails()`**: 퀘스트의 세부 정보를 표시하는 메서드입니다.
-- **`OnInProgressTabSelected()`**, **`OnCompletedTabSelected()`**: 진행 중인 퀘스트 탭이 선택되거나 완료된 퀘스트 탭이 선택될 때 호출되는 메서드입니다.
+- questManager: The quest manager.
+- OnEnable(), OnDisable(): These methods are called when the QuestUI object is enabled or disabled, and subscribe or unsubscribe to the progress change events of each quest.
+- UpdateQuestList(): A method that updates the quest list.
+- PopulateQuestList(): A method that populates the quest list. It populates the active quest list and the completed quest list separately.
+- DisplayQuestDetails(): A method that displays the details of the quest.
+- OnInProgressTabSelected(), OnCompletedTabSelected(): Methods called when the in-progress quest tab is selected or the completed quest tab is selected.
