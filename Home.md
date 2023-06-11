@@ -1,8 +1,8 @@
-# GameProject_2023
+# RebornTree
 
 ## Project Overview
 
-GameProject_2023 is a storytelling adventure game, designed to immerse players in a rich narrative while they navigate through a 3D world. This game has been developed using C# and the Unity engine, two powerful tools that have allowed for the creation of a dynamic and interactive gaming experience.
+RebornTree is a storytelling adventure game, designed to immerse players in a rich narrative while they navigate through a 3D world. This game has been developed using C# and the Unity engine, two powerful tools that have allowed for the creation of a dynamic and interactive gaming experience.
 
 ## Game Story
 
@@ -10,7 +10,7 @@ The protagonist of the game is an animal that has journeyed to the afterlife. As
 
 ## Key Features
 
-GameProject_2023 is a 3D adventure game with a focus on exploration and narrative. Players control the protagonist, guiding them through various environments in search of the treasure. Each location is designed with intricate details and unique challenges, encouraging players to interact with their surroundings and uncover hidden paths or items. The game's story is revealed through the protagonist's memories, providing players with a deeper understanding of the protagonist's journey and the game world.
+RebornTree is a 3D adventure game with a focus on exploration and narrative. Players control the protagonist, guiding them through various environments in search of the treasure. Each location is designed with intricate details and unique challenges, encouraging players to interact with their surroundings and uncover hidden paths or items. The game's story is revealed through the protagonist's memories, providing players with a deeper understanding of the protagonist's journey and the game world.
 
 ## Technologies Used
 
@@ -18,6 +18,4 @@ This project has been developed using C# and the Unity game engine. C# is an obj
 
 ## Project Goals
 
-The primary goal of GameProject_2023 is to develop a storytelling adventure game that offers players more than just gameplay. This game aims to weave a compelling narrative into the gameplay, creating an immersive experience that resonates with players. The game seeks to explore themes of memory, longing, and the journey of self-discovery, using the protagonist's quest for reincarnation as a metaphor for personal growth and transformation.
-
----
+The primary goal of RebornTree is to develop a storytelling adventure game that offers players more than just gameplay. This game aims to weave a compelling narrative into the gameplay, creating an immersive experience that resonates with players. The game seeks to explore themes of memory, longing, and the journey of self-discovery, using the protagonist's quest for reincarnation as a metaphor for personal growth and transformation.
